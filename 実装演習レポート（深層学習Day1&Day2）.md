@@ -6,6 +6,43 @@
 * 総入力uを活性化関数に通して次の層へ渡す
 
 ### 実装演習
+* ![image](https://user-images.githubusercontent.com/41984171/120925746-e0d10480-c714-11eb-96b5-3a64cabe921f.png)
+![image](https://user-images.githubusercontent.com/41984171/120925718-c39c3600-c714-11eb-8a8d-f1036db5bca4.png)
+![image](https://user-images.githubusercontent.com/41984171/120926410-b0d73080-c717-11eb-9dcc-15e25d5c0c34.png)
+
+* 配列の初期化
+    * np.zeros(2) は2次元配列で要素はいずれも0
+    * np.ones(2) は2次元配列で要素はいずれも1
+    * np.random.rand(2) は2次元配列で要素は浮動小数点の乱数
+    * np.random.randint(5, size=(2)) は2次元配列で要素は1～5までの整数
+* 乱数の生成
+    * random.rand() で0～1の乱数を生成することができる
+    * print_vec でshapeを表示させようとするとエラーになる
+
+* ![image](https://user-images.githubusercontent.com/41984171/120926596-876ad480-c718-11eb-92cd-83d776c18e04.png)
+![image](https://user-images.githubusercontent.com/41984171/120926698-f21c1000-c718-11eb-8962-189f15487050.png)
+
+* 配列のshapeを指定して初期化することができる
+* Wとxのドット積をとる際、shapeが合っていないとエラーになるので、Wはsize=(3,4)で初期化する
+* 活性化関数にsigmoidを使っているので、中間層出力は0～1の間の数値になる
+
+* ![image](https://user-images.githubusercontent.com/41984171/120927905-7a041900-c71d-11eb-81ce-32cc484e44d5.png)
+
+* ノードの構成を 3-5-6 に変更するには次のように初期値を変える
+    * input_layer_size = 3    # 入力値の配列shapeが一致しているか確認
+    * hidden_layer_size = 5
+    * outpu_layer_size = 6
+* 回帰のコード例でも同様
+* 他クラス分類の誤差関数は交差エントロピーだが、回帰の誤差関数は二乗誤差MSEを使っている
+
+* ![image](https://user-images.githubusercontent.com/41984171/120928243-c734ba80-c71e-11eb-9f67-52ab52a4caf8.png)
+
+* ノードの構成を 5-10-20-1 に変更してみようとのことだが、既に 5-10-20-1 になっていた
+    * 入力は x = np.array([1.,2.,2.,4.,5.]) なので、5
+    * W1 shapeは(10,)なので入力から中間層1に渡されるのはノード数 10
+    * W2 shapeは(10,20)なので、次の中間層2に渡されるのはノード数 20
+    * W3 shapeは(20,1)なので、出力層に渡されるのはノード数 1
+
 ### 確認テスト等考察
 * 問「DLは結局何をやろうとしているか2行以内で述べよ。また、次の中のどの値の最適化が最終目的か全て選べ①入力値②出力値③重み④バイアス⑤総入力⑥中間層入力⑦学習率」
     * 解答「明示的なプログラムの代わりに多数の中間層を持つNNを用いて、入力値から目的とする出力値に変換する数学モデルを構築すること」「最適化するのは重みとバイアス」
