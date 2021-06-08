@@ -220,17 +220,59 @@
     * モメンタム
         * 誤差をパラメータで微分したものと学習率の積を減算した後、現在の重みに前回の重みを減算した値と慣性の積を加算する
         * メリット：局所的最適解にならず、大域的最適解となる。谷間についてから最も低い位置に行くまでの時間が早い
+        * ![image](https://user-images.githubusercontent.com/41984171/121179918-31726a00-c89b-11eb-9433-48554c262702.png)
+
     * AdaGrad
+        * 誤差をパラメータで微分したものと再定義した学習率の積を減算する。計算した勾配を蓄積していく
+        * メリット：勾配の緩やかな斜面に対して最適値に近づける
+        * デメリット：大域的最適解にたどり着きにくい＝学習率が徐々に小さくなるので鞍点問題を引き起こすことがある
+        * ![image](https://user-images.githubusercontent.com/41984171/121180007-4ea73880-c89b-11eb-9322-ada436a2ee47.png)
+
     * RMSProp
+        * 誤差をパラメータで微分したものと再定義した学習率の積を減算する。重みの更新はAdaGradと同じ式だが、経験を蓄積する度合いを調整できる。
+        * メリット：局所的最適解にならず大域的最適解となる。ハイパーパラメータの調整が必要な場合が少ない
+        * ![image](https://user-images.githubusercontent.com/41984171/121180097-6c749d80-c89b-11eb-949c-58e52f4cf91f.png)
+
     * Adam
+        * モメンタムの過去の勾配の指数関数的減衰平均、RMSPropの過去の勾配の2乗の指数関数的減衰平均のそれぞれの要素を含んだ最適化アルゴリズム
+        * メリット：モメンタムとRMSPropの両方のメリットを享受できる
 
 ### 実装演習
+* SGD ![image](https://user-images.githubusercontent.com/41984171/121182193-cbd3ad00-c89d-11eb-9fde-41c1049024b6.png)
+
+* Momentum ![image](https://user-images.githubusercontent.com/41984171/121182242-da21c900-c89d-11eb-8253-0fd7728ec274.png)
+![image](https://user-images.githubusercontent.com/41984171/121182850-72b84900-c89e-11eb-8cf4-22b5a0f27f98.png)
+
+* AdaGrad ![image](https://user-images.githubusercontent.com/41984171/121182300-e9087b80-c89d-11eb-9c63-781e763a24ba.png)
+![image](https://user-images.githubusercontent.com/41984171/121183077-a85d3200-c89e-11eb-93eb-d7c7c9cb764b.png)
+
+* RMSProp ![image](https://user-images.githubusercontent.com/41984171/121182375-fe7da580-c89d-11eb-8534-e8f628086193.png)
+![image](https://user-images.githubusercontent.com/41984171/121183199-ca56b480-c89e-11eb-99ef-888e79e8c7d1.png)
+
+* Adam ![image](https://user-images.githubusercontent.com/41984171/121182458-105f4880-c89e-11eb-8ab9-7141764deb17.png)
+![image](https://user-images.githubusercontent.com/41984171/121183320-e5c1bf80-c89e-11eb-9def-acc2e7b36115.png)
+
 ### 確認テスト等考察
+* モメンタム・AdaGrad・RMSPropの特徴をそれぞれ簡潔に説明せよ。
+    * モメンタム：勾配が同じ方向を向いている次元に向けて更新を増加させ、勾配が方向を変える次元に向けて更新を減少させる。そのため収束が早まり振動を抑える。
+    * AdaGrad：稀なパラメータに対して大きな更新を、頻出のパラメータに対して小さな更新をするため、スパースなデータを扱うのに適している。手動で学習率を調整する必要がないという利点はあるものの、分母の二乗勾配が蓄積するため累積和は増加し続け、最終的にほとんど学習しなくなる。
+    * RMSProp：AdaGradの急速に学習が低下する問題を解決する手法。
 
 ## Section 3: 過学習
 ### 要点のまとめ
+* 特定の訓練サンプルに対して特化して学習してしまうこと
+* 原因：パラメータの数が多い、パラメータの値が適切でない、ノードが多いなど……**ネットワークの自由度が高い**
+* 過学習を抑制する方法：正則化（NNの自由度を抑えること）
+    * L1正則化（Lasso回帰、Pノルムが1）
+    * L2正則化（Ridge回帰、pノルムが2）
+    * ドロップアウト
+
 ### 実装演習
+
+
 ### 確認テスト等考察
+
+
 
 ## Section 4: 畳み込みニューラルネットワークの概念
 ### 要点のまとめ
@@ -239,5 +281,10 @@
 
 ## Section 5: 最新のCNN
 ### 要点のまとめ
+* AlexNet
+
 ### 実装演習
+
+
 ### 確認テスト等考察
+
