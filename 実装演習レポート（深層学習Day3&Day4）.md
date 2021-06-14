@@ -189,5 +189,23 @@
 
 ## Transformer
 * BERTを理解するにはEncoder-Decoder Model、Transformer（Encoder-Decoder + Attention）の理解が必要
+* Encoder-Decoderモデルは固定長ベクトルで表現するため、文章が長くなると表現力が足りなくなる　⇒Attentionの導入
+* Attentionは辞書オブジェクトと同等の機能
+* Attentionには二種類ある：ソース・ターゲット注意機構と自己注意機構
+* 自己注意機構により文脈を考慮して各単語をエンコード
+* [Attention - 全領域に応用され最高精度を叩き出す注意機構の仕組み](https://www.youtube.com/watch?v=bPdyuIebXWM)
 
 ## 物体検知・セグメンテーション
+* 物体検知（Bounding Box）、セグメンテーション（意味領域分割、個体領域分割）
+* Box/画像比率：画像の中に検出対称が多いほど識別の難易度が高い（現実の問題に近い）
+* 目的に応じたBox/画像比率の選択
+* 評価指標：Precision/Recall
+* 応用上は検出精度に加えて検出速度も問題となる　YOLOv3、RetinaNet-101
+* 一段階検出器（DetectorNet, SSD, YOLO, RetinaNet, CornerNet）
+    * 候補領域の検出とクラス推定を同時に行う
+    * 相対的に精度が低い傾向
+    * 相対的に計算量が小さく推論も早い傾向
+* 二段階検出器（RCNN, SPPNet, Fast RCNN, Faster RCNN, RFCN, FPN, Mask RCNN）
+    * 候補領域の検出とクラス推定を別々に行う
+    * 相対的に精度が高い傾向
+    * 相対的に計算量が大きく推論も遅い傾向
